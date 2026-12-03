@@ -7,7 +7,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
-import { ArticleArt } from '@/components/writing/article-art'
 import { writingItems } from '@/lib/writing'
 
 export const Route = createFileRoute('/writing/')({ component: WritingIndex })
@@ -27,16 +26,7 @@ function WritingIndex() {
 
       <div className="flex flex-col gap-4">
         {writingItems.map((post) => (
-          <Card key={post.slug} className="group pt-0 text-sm">
-            {post.image ? (
-              <Link
-                to="/writing/$slug"
-                params={{ slug: post.slug }}
-                aria-label={post.title}
-              >
-                <ArticleArt src={post.image} alt="" muted />
-              </Link>
-            ) : null}
+          <Card key={post.slug} className="text-sm">
             <div className="flex flex-col gap-4">
               <CardHeader>
                 <CardTitle>

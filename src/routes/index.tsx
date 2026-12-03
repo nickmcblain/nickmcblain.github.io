@@ -9,7 +9,6 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { buttonVariants } from '@/components/ui/button'
-import { ArticleArt } from '@/components/writing/article-art'
 import { GitHubContributionGraphs } from '@/components/github-contribution-graphs'
 import { SiteFrame } from '@/components/site-frame'
 import { cn } from '@/lib/utils'
@@ -208,6 +207,19 @@ function App() {
                     </Badge>
                   ))}
                 </div>
+                {project.images?.length ? (
+                  <div className="flex flex-col gap-2 pt-1">
+                    {project.images.map((image) => (
+                      <img
+                        key={image.src}
+                        src={image.src}
+                        alt={image.alt}
+                        loading="lazy"
+                        className="h-auto w-full rounded-md border border-border"
+                      />
+                    ))}
+                  </div>
+                ) : null}
               </div>
             ))}
           </div>
@@ -217,20 +229,7 @@ function App() {
           <SectionTitle>Writing</SectionTitle>
           <div className="flex flex-col gap-3">
             {featuredWriting.map((post) => (
-              <Card
-                key={post.title}
-                size="sm"
-                className="group text-sm data-[size=sm]:pt-0"
-              >
-                {post.image ? (
-                  <Link
-                    to="/writing/$slug"
-                    params={{ slug: post.slug }}
-                    aria-label={post.title}
-                  >
-                    <ArticleArt src={post.image} alt="" muted />
-                  </Link>
-                ) : null}
+              <Card key={post.title} size="sm" className="text-sm">
                 <CardHeader>
                   <CardTitle>
                     <Link

@@ -32,12 +32,17 @@ export type Tool = {
 }
 
 export const tools: Array<Tool> = [
-  { label: 'Cursor', href: 'https://cursor.com', icon: toolIcon('cursor') },
+  {
+    label: 'Grok Build',
+    href: 'https://grok.com/product/build',
+    icon: toolIcon('grok-build'),
+  },
   {
     label: 'Grok Bot',
     href: 'https://grok.com',
     icon: toolIcon('grok-bot'),
   },
+  { label: 'T3 Code', href: 'https://t3.codes', icon: toolIcon('t3-code') },
   { label: 'Codex', href: 'https://openai.com/codex', icon: toolIcon('codex') },
   { label: 'Jev', href: 'https://typesafe.ai', icon: toolIcon('jev') },
   { label: 'Bun', href: 'https://bun.sh', icon: toolIcon('bun') },
@@ -99,12 +104,21 @@ export const projects: Array<Project> = [
   },
 ]
 
+export type SideProjectImage = {
+  src: string
+  alt: string
+}
+
 export type SideProject = {
   title: string
   url?: string
   description: string
   tags: Array<string>
+  images?: Array<SideProjectImage>
 }
+
+const projectImage = (file: string) =>
+  `${import.meta.env.BASE_URL}projects/${file}`
 
 export const sideProjects: Array<SideProject> = [
   {
@@ -113,6 +127,20 @@ export const sideProjects: Array<SideProject> = [
     description:
       'Job board for helping people in the UK find AI roles and improve their CV.',
     tags: ['AI jobs', 'UK', 'Platform'],
+    images: [
+      {
+        src: projectImage('greenergrass/job-search.png'),
+        alt: 'GreenerGrass job search',
+      },
+      {
+        src: projectImage('greenergrass/open-roles.png'),
+        alt: 'Open roles on GreenerGrass',
+      },
+      {
+        src: projectImage('greenergrass/cv-match.png'),
+        alt: 'GreenerGrass CV matcher',
+      },
+    ],
   },
   {
     title: 'Gump',
@@ -135,8 +163,8 @@ export const sideProjects: Array<SideProject> = [
   {
     title: 'Scrunch',
     description:
-      'iOS-first Expo app for logging feeds and nappies. One shared timeline for both parents, synced through Convex.',
-    tags: ['Expo', 'Convex', 'iOS'],
+      'Native iOS app, written in Swift, for logging feeds and nappies. One shared timeline for both parents, synced through Convex.',
+    tags: ['Swift', 'iOS', 'Convex'],
   },
 ]
 
