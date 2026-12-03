@@ -207,19 +207,6 @@ function App() {
                     </Badge>
                   ))}
                 </div>
-                {project.images?.length ? (
-                  <div className="flex flex-col gap-2 pt-1">
-                    {project.images.map((image) => (
-                      <img
-                        key={image.src}
-                        src={image.src}
-                        alt={image.alt}
-                        loading="lazy"
-                        className="h-auto w-full rounded-md border border-border"
-                      />
-                    ))}
-                  </div>
-                ) : null}
               </div>
             ))}
           </div>

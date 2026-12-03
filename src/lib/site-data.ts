@@ -104,21 +104,12 @@ export const projects: Array<Project> = [
   },
 ]
 
-export type SideProjectImage = {
-  src: string
-  alt: string
-}
-
 export type SideProject = {
   title: string
   url?: string
   description: string
   tags: Array<string>
-  images?: Array<SideProjectImage>
 }
-
-const projectImage = (file: string) =>
-  `${import.meta.env.BASE_URL}projects/${file}`
 
 export const sideProjects: Array<SideProject> = [
   {
@@ -127,20 +118,6 @@ export const sideProjects: Array<SideProject> = [
     description:
       'Job board for helping people in the UK find AI roles and improve their CV.',
     tags: ['AI jobs', 'UK', 'Platform'],
-    images: [
-      {
-        src: projectImage('greenergrass/job-search.png'),
-        alt: 'GreenerGrass job search',
-      },
-      {
-        src: projectImage('greenergrass/open-roles.png'),
-        alt: 'Open roles on GreenerGrass',
-      },
-      {
-        src: projectImage('greenergrass/cv-match.png'),
-        alt: 'GreenerGrass CV matcher',
-      },
-    ],
   },
   {
     title: 'Gump',
