@@ -127,6 +127,7 @@ export const sideProjects: Array<SideProject> = [
   },
   {
     title: 'Surge',
+    url: 'https://github.com/nickmcblain/surge',
     description: 'TUI-themed desktop app for energy traders.',
     tags: ['TUI', 'Desktop', 'Energy'],
   },
