@@ -8,5 +8,9 @@ export function SiteFrame({
   children: ReactNode
   className?: string
 }) {
-  return <div className={cn('flex flex-col gap-10', className)}>{children}</div>
+  return (
+    <div className={cn('flex w-full min-w-0 flex-col gap-10', className)}>
+      {children}
+    </div>
+  )
 }

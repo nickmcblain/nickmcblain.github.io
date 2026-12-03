@@ -47,7 +47,7 @@ function App() {
 
   return (
     <SiteFrame>
-      <main className="flex flex-col gap-12">
+      <main className="flex w-full min-w-0 flex-col gap-12">
         <section id="about" className="flex flex-col gap-5">
           <h1 className="text-2xl font-semibold tracking-tight">
             Product leader. Founder. Engineer.
@@ -170,7 +170,7 @@ function App() {
           </div>
         </section>
 
-        <section id="contributions" className="flex flex-col gap-4">
+        <section id="contributions" className="flex w-full min-w-0 flex-col gap-4">
           <SectionTitle>GitHub contributions</SectionTitle>
           <GitHubContributionGraphs />
         </section>

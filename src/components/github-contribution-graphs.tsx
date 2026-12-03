@@ -22,7 +22,7 @@ function ProfileGraph({
   const meta = githubProfiles.find((item) => item.username === profile.username)
 
   return (
-    <div className={cn('flex flex-col gap-2', className)}>
+    <div className={cn('flex w-full min-w-0 flex-col gap-2', className)}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <a
           href={meta?.href ?? `https://github.com/${profile.username}`}
@@ -36,7 +36,7 @@ function ProfileGraph({
           {profile.total.toLocaleString()} in {year}
         </span>
       </div>
-      <div className="-mx-1 overflow-x-auto pb-1">
+      <div className="w-full min-w-0 [&_.react-activity-calendar]:w-full [&_.react-activity-calendar__scroll-container]:overflow-visible [&_svg]:!ml-9 [&_svg]:h-auto [&_svg]:!w-[calc(100%-2.25rem)]">
         <ActivityCalendar
           data={profile.contributions}
           theme={calendarTheme}
@@ -62,7 +62,7 @@ export function GitHubContributionGraphs({ className }: { className?: string }) 
   )
 
   return (
-    <div className={cn('flex flex-col gap-4', className)}>
+    <div className={cn('flex w-full min-w-0 flex-col gap-4', className)}>
       <p className="text-sm text-muted-foreground">
         {combinedTotal.toLocaleString()} contributions across both accounts in{' '}
         {year}.
